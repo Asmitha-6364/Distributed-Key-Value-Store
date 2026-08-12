@@ -37,10 +37,6 @@ Run the client:
 python client.py
 ```
 
-## Resume Summary
-
-Built a Python-based distributed key-value store using TCP sockets with leader-follower replication, write-ahead logging for persistence, and multithreaded request handling for concurrent clients.
-
 ## Current Scope
 
 This is an educational backend systems project. It does not yet implement consensus, automatic failover, leader election, snapshotting, or WAL compaction.
