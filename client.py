@@ -1,12 +1,18 @@
+<<<<<<< HEAD
 import argparse
 import json
 import socket
 from typing import Any, Dict, Iterable, List, Optional, Tuple
+=======
+import json
+import socket
+>>>>>>> 04927da66f559552c721d022d69a4d5bcbc73ab9
 
 HOST = "127.0.0.1"
 PORT = 9000
 
 
+<<<<<<< HEAD
 def send_request(
     command: str,
     key: Optional[str] = None,
@@ -27,6 +33,15 @@ def send_request(
     with socket.create_connection((host, port), timeout=timeout) as sock:
         sock.settimeout(timeout)
         sock.sendall((json.dumps(payload, separators=(",", ":")) + "\n").encode("utf-8"))
+=======
+def send_request(command: str, key: str, value=None, host: str = HOST, port: int = PORT):
+    payload = {"cmd": command, "key": key}
+    if value is not None:
+        payload["value"] = value
+
+    with socket.create_connection((host, port)) as sock:
+        sock.sendall((json.dumps(payload) + "\n").encode("utf-8"))
+>>>>>>> 04927da66f559552c721d022d69a4d5bcbc73ab9
 
         response = b""
         while not response.endswith(b"\n"):
@@ -38,6 +53,7 @@ def send_request(
         return json.loads(response.decode("utf-8"))
 
 
+<<<<<<< HEAD
 def send_with_failover(
     command: str,
     key: Optional[str],
@@ -117,3 +133,10 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+=======
+if __name__ == "__main__":
+    print(send_request("PUT", "x", "y", host=HOST, port=PORT))
+    print(send_request("GET", "x", host=HOST, port=PORT))
+    print(send_request("DEL", "x", host=HOST, port=PORT))
+    print(send_request("GET", "x", host=HOST, port=PORT))
+>>>>>>> 04927da66f559552c721d022d69a4d5bcbc73ab9
